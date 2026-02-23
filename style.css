@@ -131,4 +131,41 @@ main {
 .btn-categoria:hover, .btn-categoria:active {
   border-color: var(--primary-btn);
   transform: translateY(-2px);
+}/* --- CALCOLATORE TASSE --- */
+.card-calcolatore {
+  background: var(--surface-bg);
+  padding: 20px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  width: 100%;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.card-calcolatore input, .card-calcolatore select {
+  width: 100%;
+  padding: 15px;
+  margin: 10px 0;
+  font-size: 1.2rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.btn-calcola {
+  background-color: var(--primary-btn);
+  color: white;
+  width: 100%;
+  padding: 15px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+#risultato-tasse {
+  margin-top: 15px;
+  font-weight: bold;
+  color: #34c759; /* Verde successo */
 }

@@ -34,7 +34,16 @@
                     <canvas id="graficoMensile"></canvas>
                     <div id="emoticon-status" class="emoticon">😀</div>
                 </div>
-
+<div class="card-calcolatore">
+                    <h3>Registra Incasso</h3>
+                    <input type="number" id="input-lordo" placeholder="Lordo in €" />
+                    <select id="select-regime">
+                        <option value="forfettario">Forfettario (Tasse 22%)</option>
+                        <option value="ordinario">Ordinario (Tasse 46%)</option>
+                    </select>
+                    <button class="btn-calcola" onclick="inviaDatiTasse()">Calcola e Salva</button>
+                    <p id="risultato-tasse"></p>
+                </div>
                 <div class="grid-categorie">
                     <button class="btn-categoria">Alimenti</button>
                     <button class="btn-categoria">Vizi</button>

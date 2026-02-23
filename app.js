@@ -93,3 +93,46 @@ function inizializzaGrafici() {
 
 // Avviamo tutto
 initApp();
+// --- 3. COMUNICAZIONE CON PYTHON (BACKEND) ---
+async function inviaDatiTasse() {
+    const lordo = document.getElementById('input-lordo').value;
+    const regime = document.getElementById('select-regime').value;
+    const risultatoTesto = document.getElementById('risultato-tasse');
+    
+    // Recuperiamo l'ID dell'utente loggato da Clerk
+    const utenteId = window.Clerk.user.id;
+
+    if (!lordo || lordo <= 0) {
+        alert("Inserisci un importo valido!");
+        return;
+    }
+
+    risultatoTesto.style.color = 'black';
+    risultatoTesto.innerText = "Calcolo in corso...";
+
+    try {
+        // Chiamiamo la Serverless Function Python su Vercel
+        const response = await fetch('/api/tasse', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                lordo: lordo,
+                regime: regime,
+                user_id: utenteId
+            })
+        });
+
+        const data = await response.json();
+        
+        if (data.successo) {
+            risultatoTesto.style.color = '#34c759'; // Verde
+            risultatoTesto.innerText = `Netto: €${data.netto_rimanente.toFixed(2)} (Salvato nel Database!)`;
+        } else {
+            risultatoTesto.style.color = '#ff3b30'; // Rosso
+            risultatoTesto.innerText = "Errore nel calcolo. Riprova.";
+        }
+    } catch (error) {
+        risultatoTesto.style.color = '#ff3b30';
+        risultatoTesto.innerText = "Errore di connessione al server.";
+    }
+}
