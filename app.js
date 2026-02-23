@@ -1,6 +1,6 @@
 // --- 1. CONFIGURAZIONE CLERK (LOGIN) ---
 // ATTENZIONE: Sostituisci la stringa qui sotto con la tua VERA chiave di Clerk (inizia con pk_)
-const clerkPubKey = pk_test_aG9seS1mbG91bmRlci0zNi5jbGVyay5hY2NvdW50cy5kZXYk;
+const clerkPubKey = 'pk_test_aG9seS1mbG91bmRlci0zNi5jbGVyay5hY2NvdW50cy5kZXYk';
 
 // Funzione principale che avvia l'app
 async function initApp() {
