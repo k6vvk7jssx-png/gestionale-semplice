@@ -1,0 +1,134 @@
+/* --- VARIABILI MODERNE E ALTO CONTRASTO --- */
+:root {
+  --bg-color: #f4f4f9;
+  --text-main: #1c1c1e;
+  --text-secondary: #6c6c70;
+  --primary-btn: #007aff; /* Blu stile iOS */
+  --surface-bg: #ffffff;
+  --shadow: 0 4px 12px rgba(0,0,0,0.08);
+  --border-radius: 16px;
+}
+
+/* --- RESET E BASE --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  /* Dimensione base del font più grande per un'ottima leggibilità */
+  font-size: 18px; 
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+#app-container {
+  width: 100%;
+  max-width: 600px; /* Perfetto per smartphone e centrato su PC */
+  margin: 0 auto;
+}
+
+/* --- SEZIONE LOGIN --- */
+#login-section {
+  text-align: center;
+  margin-top: 50px;
+  background: var(--surface-bg);
+  padding: 40px 20px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+}
+
+#login-section h1 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+#login-section p {
+  color: var(--text-secondary);
+  margin-bottom: 30px;
+}
+
+/* --- HEADER E GRAFICO ANNUALE (In alto a destra, più piccolo) --- */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  background: var(--surface-bg);
+  padding: 15px 20px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+}
+
+header h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.chart-container-small {
+  width: 120px; /* Circa 4/7 rispetto al principale */
+  height: 120px;
+  position: relative;
+}
+
+/* --- GRAFICO MENSILE CENTRALE (Più grande) E EMOTICON --- */
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.chart-container-large {
+  width: 280px;
+  height: 280px;
+  position: relative;
+  margin-bottom: 40px;
+  background: var(--surface-bg);
+  padding: 20px;
+  border-radius: 50%; /* Sfondo circolare elegante */
+  box-shadow: var(--shadow);
+}
+
+/* Emoticon posizionata esattamente al centro del grafico a torta (Donut) */
+.emoticon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 3.5rem;
+  pointer-events: none; /* Non blocca il tocco sul grafico */
+}
+
+/* --- GRIGLIA PULSANTI CATEGORIE --- */
+.grid-categorie {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  width: 100%;
+}
+
+.btn-categoria {
+  background-color: var(--surface-bg);
+  color: var(--text-main);
+  border: 2px solid transparent;
+  border-radius: var(--border-radius);
+  padding: 20px 10px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: all 0.2s ease;
+  /* Rende il bottone molto facile da tappare da mobile */
+  min-height: 90px; 
+}
+
+/* Effetto al tocco/hover */
+.btn-categoria:hover, .btn-categoria:active {
+  border-color: var(--primary-btn);
+  transform: translateY(-2px);
+}

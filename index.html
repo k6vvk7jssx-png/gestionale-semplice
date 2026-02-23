@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestionale Semplice</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div id="app-container">
+        
+        <div id="login-section">
+            <h1>Accedi al Gestionale</h1>
+            <p>Usa il tuo account Google per entrare senza password.</p>
+            <div id="clerk-button-container"></div>
+        </div>
+
+        <div id="dashboard-section" style="display: none;">
+            
+            <header>
+                <h2>Il Mio Bilancio</h2>
+                <div class="chart-container-small">
+                    <canvas id="graficoAnnuale"></canvas>
+                </div>
+            </header>
+
+            <main>
+                <div class="chart-container-large">
+                    <canvas id="graficoMensile"></canvas>
+                    <div id="emoticon-status" class="emoticon">😀</div>
+                </div>
+
+                <div class="grid-categorie">
+                    <button class="btn-categoria">Alimenti</button>
+                    <button class="btn-categoria">Vizi</button>
+                    <button class="btn-categoria">Salute</button>
+                    <button class="btn-categoria">Viaggi</button>
+                    <button class="btn-categoria">Lavoro</button>
+                    <button class="btn-categoria">Sport</button>
+                    <button class="btn-categoria">Figli</button>
+                    <button class="btn-categoria">Tasse</button>
+                    <button class="btn-categoria">Imprevisti</button>
+                </div>
+            </main>
+
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
